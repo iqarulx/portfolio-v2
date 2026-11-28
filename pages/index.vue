@@ -161,7 +161,7 @@ onBeforeUnmount(() => { clearInterval(clockTimer); chipRO?.disconnect(); stop?.(
 
           <article class="card ink c-status">
             <p class="label mono" data-scramble>Status</p>
-            <p class="status-line"><i class="pulse" />Available for new projects</p>
+            <p class="status-line"><i class="pulse" />Available to connect</p>
             <p class="muted small">Based in Sivakasi, India (IST)</p>
           </article>
 
@@ -322,7 +322,7 @@ onBeforeUnmount(() => { clearInterval(clockTimer); chipRO?.disconnect(); stop?.(
               <article class="card sun app-end">
                 <p class="display-sm">And many more...</p>
                 <p>20+ live apps and 40+ projects across Srisoftwarez, FxCareer.eu and freelance work.</p>
-                <a class="btn dark" href="#contact"><span>Start a project</span><Icon name="right" :size="18" /></a>
+                <a class="btn dark" href="#contact"><span>Get in touch</span><Icon name="right" :size="18" /></a>
               </article>
             </div>
           </div>
@@ -358,7 +358,7 @@ onBeforeUnmount(() => { clearInterval(clockTimer); chipRO?.disconnect(); stop?.(
         </header>
         <div class="bento contact-grid">
           <article class="card c-info" data-reveal="left">
-            <p class="lead">Have a project, a role, or a question about mobile apps and payments? Send a message and I'll get back to you.</p>
+            <p class="lead">Want to connect, talk about mobile apps and payments, or share an idea? Send a message and I'll get back to you.</p>
             <a class="mail-big display-sm" :href="'mailto:' + EMAIL">{{ EMAIL }}</a>
             <ul class="info-list">
               <li><Icon name="pin" :size="20" /><span>Sivakasi, Tamil Nadu, India</span></li>
@@ -370,8 +370,8 @@ onBeforeUnmount(() => { clearInterval(clockTimer); chipRO?.disconnect(); stop?.(
               <div class="field"><label for="f-name">Your name</label><input id="f-name" v-model="form.name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Jane Doe"></div>
               <div class="field"><label for="f-email">Email</label><input id="f-email" v-model="form.email" type="email" required maxlength="150" autocomplete="email" placeholder="jane@company.com"></div>
             </div>
-            <div class="field"><label for="f-sub">Subject</label><input id="f-sub" v-model="form.subject" maxlength="150" placeholder="Project enquiry"></div>
-            <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" v-model="form.message" required minlength="10" maxlength="4000" rows="5" placeholder="Tell me about your project..." /></div>
+            <div class="field"><label for="f-sub">Subject</label><input id="f-sub" v-model="form.subject" maxlength="150" placeholder="Say hello"></div>
+            <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" v-model="form.message" required minlength="10" maxlength="4000" rows="5" placeholder="Write your message here..." /></div>
             <input v-model="form.website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
             <div v-if="status" class="notice" :class="status.ok ? 'ok' : 'err'" role="status">{{ status.text }}</div>
             <button class="btn dark" :disabled="sending" data-magnetic><span>{{ sending ? 'Sending...' : 'Send message' }}</span><Icon name="send" :size="18" /></button>
