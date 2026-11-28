@@ -1,0 +1,67 @@
+/* ===== admin ===== */
+.adm { padding: 100px 0 60px; min-height: 100vh; }
+.adm-login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.adm-login .card { width: min(400px, 100%); }
+.adm-login h1 { font-family: var(--display); margin-bottom: 6px; }
+.adm-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+.adm-top h1 { font-family: var(--display); font-size: 2rem; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; transition: 0.2s; }
+.tabs button.on { background: var(--grad); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.kpi { padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+.kpi small { color: var(--muted); display: block; }
+.kpi b { font-family: var(--display); font-size: 2.1rem; }
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 22px; }
+.panel { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); overflow: hidden; }
+.panel h3 { font-family: var(--display); margin-bottom: 16px; font-size: 1.05rem; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 150px; }
+.bars div { flex: 1; background: var(--grad2); border-radius: 4px 4px 0 0; min-height: 3px; position: relative; opacity: 0.9; }
+.bars div:hover { opacity: 1; }
+.bars div:hover::after { content: attr(data-t); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #000; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; white-space: nowrap; }
+.rank { display: grid; gap: 12px; }
+.rank .r { display: grid; gap: 5px; font-size: 0.9rem; }
+.rank .r div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+.rank .bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); }
+.rank .bar i { display: block; height: 100%; border-radius: 6px; background: var(--grad); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; }
+tr:hover td { background: rgba(255, 255, 255, 0.03); }
+.pager { display: flex; gap: 10px; align-items: center; margin-top: 16px; color: var(--muted); }
+.msg { padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); margin-bottom: 14px; }
+.msg.unread { border-color: rgba(255, 210, 63, 0.7); box-shadow: 0 0 0 1px rgba(255, 210, 63, 0.3); }
+.msg header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.msg .meta { color: var(--muted); font-size: 0.82rem; }
+.msg p { white-space: pre-wrap; margin: 12px 0; color: #dcd9f2; }
+.msg .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--p); margin-right: 8px; }
+@media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+
+/* admin keeps its own dark theme */
+.adm-root { --bg: #121211; --ink: #f6efe9; --text: #f6efe9; --muted: #a99fb4; --line: rgba(255, 255, 255, 0.12); --card: rgba(255, 255, 255, 0.05); --field-bg: rgba(0, 0, 0, 0.35);
+  --grad: #ffd23f; --grad2: #ffd23f; --on-grad: #141413; --display: var(--f-display), system-ui, sans-serif; --v: #8b7cf6; --p: #ff6b5e; --c: #22d3ee;
+  background: #121211; color: #f6efe9; min-height: 100vh; position: relative; }
+.adm-root .bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.adm-root .bg-orbs i { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.35; }
+.adm-root .bg-orbs i:nth-child(1) { width: 480px; height: 480px; background: #ffd23f; top: -100px; left: -100px; }
+.adm-root .bg-orbs i:nth-child(2) { width: 420px; height: 420px; background: #8b7cf6; bottom: -100px; right: -100px; opacity: 0.25; }
+.adm-root .bg-orbs i:nth-child(3) { display: none; }
+.adm-root .adm, .adm-root .adm-login { position: relative; z-index: 1; }
+.adm-root .card { backdrop-filter: blur(10px); }
+.adm-root .btn { background: rgba(255, 255, 255, 0.07); color: #f6efe9; border: 1px solid var(--line); box-shadow: none; font-weight: 500; }
+.adm-root .btn:hover { transform: translateY(-2px); box-shadow: none; background: rgba(255, 255, 255, 0.12); }
+.adm-root .btn.primary { background: var(--grad); border: 0; color: #141413; font-weight: 700; }
+.adm-root .field input, .adm-root .field textarea { border: 1px solid var(--line); border-radius: 12px; color: #f6efe9; }
+.adm-root .field input:focus, .adm-root .field textarea:focus { box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.3); border-color: #ffd23f; }
+.adm-root .notice { border: 1px solid var(--line); }
+.adm-root .notice.ok { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+.adm-root .notice.err { background: rgba(248, 113, 113, 0.12); color: #fca5a5; }
+.adm-root .tag { background: transparent; color: #d9cfe2; border: 1px solid var(--line); }
+.adm-root .sub { color: var(--muted); }
+
+/* admin is always dark, whatever theme the public site uses */
+.adm-root { --fg: #f4efe6; --surface: #1e1d1b; color-scheme: dark; }
+.adm-root .card, .adm-root .panel, .adm-root .kpi, .adm-root .msg { color: var(--fg); }
+.adm-root .field label { color: var(--fg); }

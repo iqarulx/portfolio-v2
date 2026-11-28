@@ -1,0 +1,53 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2024-11-01',
+  devtools: { enabled: false },
+  css: [
+    '@fontsource-variable/unbounded',
+    '@fontsource-variable/inter-tight',
+    '@fontsource-variable/jetbrains-mono',
+    '~/assets/main.css',
+    '~/assets/admin.css',
+  ],
+  app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
+    head: {
+      title: 'Arul Murugan — Mobile & Backend Developer',
+      htmlAttrs: { lang: 'en', 'data-theme': 'dark', 'data-allow-mismatch': 'attribute' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'description', content: 'Arul Murugan is a mobile and backend developer from Sivakasi, India. Flutter, React Native, PHP, Laravel, REST APIs and AWS.' },
+        { name: 'theme-color', content: '#121211' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'Arul Murugan' },
+        { property: 'og:url', content: 'https://iqarul.dev' },
+        { property: 'og:title', content: 'Arul Murugan — Mobile & Backend Developer' },
+        { property: 'og:description', content: 'Flutter, React Native, PHP and Laravel. Apps live on Google Play and the App Store.' },
+        { property: 'og:image', content: 'https://iqarul.dev/img/share.jpg' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '627' },
+        { property: 'og:image:alt', content: 'Arul Murugan, mobile and backend developer' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: 'Arul Murugan — Mobile & Backend Developer' },
+        { name: 'twitter:description', content: 'Flutter, React Native, PHP and Laravel. Apps live on Google Play and the App Store.' },
+        { name: 'twitter:image', content: 'https://iqarul.dev/img/share.jpg' },
+      ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      noscript: [{ innerHTML: '<style>.loader{display:none!important}</style>' }],
+      script: [
+        { innerHTML: "try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){}", tagPosition: 'head' },
+        {
+          type: 'application/ld+json',
+          innerHTML: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: 'Arul Murugan',
+            url: 'https://iqarul.dev',
+            jobTitle: 'Mobile & Backend Developer',
+            address: { '@type': 'PostalAddress', addressLocality: 'Sivakasi', addressCountry: 'IN' },
+            sameAs: ['https://github.com/iqarulx', 'https://www.linkedin.com/in/iqarul', 'https://www.instagram.com/iq.arul/'],
+          }),
+        },
+      ],
+    },
+  },
+})
